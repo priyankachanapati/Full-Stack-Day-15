@@ -148,7 +148,7 @@ FAILED_ANSWERS = {
 DEFAULT_FAILED = "The AI assistant is not available right now. Nothing was changed."
 
 
-def _mcp_env(db: Session, user: models.User, trace_id: str) -> dict[str, str]:
+def _mcp_env(db: Session, user: models.User, trace_id: str, source: str) -> dict[str, str]:
     """Least privilege: the tool server gets the database, a short-lived token for this user and
     the trace id. It does not get the model API key."""
     return {
@@ -158,21 +158,29 @@ def _mcp_env(db: Session, user: models.User, trace_id: str) -> dict[str, str]:
         "JWT_SECRET": security.jwt_secret(),
         "TICKET_MCP_TOKEN": security.create_token(user.id),
         "TICKET_MCP_TRACE_ID": trace_id,
-        "TICKET_MCP_SOURCE": "agent",
+        "TICKET_MCP_SOURCE": source,
     }
 
 
-def mcp_server(db: Session, user: models.User, trace_id: str, settings: AgentSettings):
+def mcp_server(
+    db: Session,
+    user: models.User,
+    trace_id: str,
+    settings: AgentSettings,
+    source: str = "agent",
+    on_tool_failure: Callable | None = None,
+):
     return MCPServerStdio(
         params={
             "command": sys.executable,
             "args": ["-m", "ticket_api.agent.mcp_server"],
-            "env": _mcp_env(db, user, trace_id),
+            "env": _mcp_env(db, user, trace_id, source),
         },
         name="ticket-tools",
         cache_tools_list=True,
         client_session_timeout_seconds=settings.tool_timeout,
         require_approval={"always": {"tool_names": ["add_comment"]}},
+        **({"failure_error_function": on_tool_failure} if on_tool_failure else {}),
     )
 
 
@@ -223,10 +231,20 @@ async def ask(
             error=error,
         )
 
+    def tool_failure(context, error: Exception) -> str:
+        """The SDK could not run a tool call (for example its arguments were not valid JSON, or
+        the MCP call timed out). The tool did not run; the model gets a short, safe message."""
+        name = getattr(context, "tool_name", None) or "unknown_tool"
+        bad_input = isinstance(error, ModelBehaviorError)
+        log(name, "invalid" if bad_input else "error", "not_required", type(error).__name__)
+        if bad_input:
+            return "Invalid arguments - the tool call was not valid JSON. The tool did not run."
+        return "The tool failed. Nothing was changed."
+
     items = [{"role": m["role"], "content": m["content"]} for m in history]
     items.append({"role": "user", "content": message})
     try:
-        async with mcp_server(db, user, trace_id, settings) as server:
+        async with mcp_server(db, user, trace_id, settings, on_tool_failure=tool_failure) as server:
             agent = Agent(
                 name="Ticket Assistant",
                 instructions=PROMPT,

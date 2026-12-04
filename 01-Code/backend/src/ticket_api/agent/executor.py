@@ -17,7 +17,7 @@ async def execute(
 ) -> tuple[bool, int | None, str]:
     """Returns (written, comment_id, message)."""
     try:
-        async with mcp_server(db, user, action.trace_id, settings) as server:
+        async with mcp_server(db, user, action.trace_id, settings, "app-approval") as server:
             result = await server.call_tool(
                 "add_comment",
                 {"ticket_id": action.ticket_id, "body": action.body, "approval_id": action.id},
