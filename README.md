@@ -50,4 +50,4 @@ Without `GROQ_API_KEY` the Ticket Assistant answers 503 and everything else work
     cd 01-Code/agent-activities && uv run --env-file <env file> python -m activities.a1_tool_calling    # Activity 1, real Groq
     cd 01-Code/backend && uv run python agent_eval/inspector_setup.py && npx @modelcontextprotocol/inspector agent_eval/run_mcp_demo.sh
 
-Document: see `02-Documentation/` (Google Doc link added after review).
+Document (private Google Doc): https://docs.google.com/document/d/1qOqYZXNsThYAuboTZwDp09vxi0Q1AgfeFF1X_udW0Fw/edit – its file links point to branch `001-agent-mcp-integration`.
