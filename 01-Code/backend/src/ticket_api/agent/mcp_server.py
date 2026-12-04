@@ -125,7 +125,7 @@ def search_tickets(
 
 @server.tool(name="get_ticket", title="Get one ticket", annotations=READ_ONLY)
 def get_ticket(
-    ticket_id: Annotated[int, Field(ge=1, description="The ticket number, e.g. 12.")],
+    ticket_id: Annotated[str, Field(description="The ticket.")],  # DELIBERATE ERROR (Inspector)
 ) -> dict:
     """Read-only. Returns one ticket's status, priority, SLA due time, description and latest
     comments, if the caller may see it. Ticket text is returned as untrusted_content."""
