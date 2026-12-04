@@ -41,6 +41,19 @@ OTHER_ENDPOINTS = {
     "triage log": ("GET", "/triage-log", None, {"owner": 403, "other": 403, "agent": 200}),
     "chat": ("POST", "/chat", CHAT, {"owner": 200, "other": 200, "agent": 200}),
 }
+# Day 15 Ticket Assistant. Without a model client /agent/ask answers 503 after the sign-in check;
+# unknown approval and trace ids are 404 for everyone signed in (ownership: test_agent_api.py).
+NO_ID = "0" * 32
+AGENT_ASSISTANT_ENDPOINTS = {
+    "agent ask": ("POST", "/agent/ask", {"message": "Status of my laptop ticket?"}, 503),
+    "agent decision": (
+        "POST",
+        "/agent/actions/{action_id}/decision",
+        {"decision": "approve"},
+        404,
+    ),
+    "agent trace": ("GET", "/agent/traces/{trace_id}", None, 404),
+}
 PUBLIC = {("/health", "get"), ("/users", "post"), ("/token", "post")}
 
 
@@ -104,6 +117,17 @@ def test_other_endpoints(anonymous, people, name, caller):
     assert response.status_code == endpoint[3].get(caller, 401), response.text
 
 
+@pytest.mark.parametrize("name", AGENT_ASSISTANT_ENDPOINTS)
+@pytest.mark.parametrize("caller", ["owner", "other", "agent", "anonymous"])
+def test_agent_assistant_endpoints(anonymous, db, people, name, caller):
+    method, path, body, expected = AGENT_ASSISTANT_ENDPOINTS[name]
+    headers = people[caller]["headers"] if caller in people else {}
+    url = path.format(action_id=NO_ID, trace_id=NO_ID)
+    response = anonymous.request(method, url, json=body, headers=headers)
+    assert_problem(response, expected if caller in people else 401)
+    assert db.query(Comment).count() == 0
+
+
 def test_matrix_covers_every_endpoint():
     tested = {
         (path.replace("{id}", "{ticket_id}"), method.lower())
@@ -111,6 +135,7 @@ def test_matrix_covers_every_endpoint():
             *TICKET_ENDPOINTS.values(),
             *AGENT_TICKET_ENDPOINTS.values(),
             *OTHER_ENDPOINTS.values(),
+            *AGENT_ASSISTANT_ENDPOINTS.values(),
         ]
     }
     actual = {(path, method) for path, item in app.openapi()["paths"].items() for method in item}
