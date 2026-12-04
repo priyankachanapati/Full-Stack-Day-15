@@ -1,0 +1,73 @@
+INFO:     Started server process [99527]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8013 (Press CTRL+C to quit)
+INFO:     127.0.0.1:63842 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63850 - "POST /token HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63850 - "OPTIONS /users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63851 - "OPTIONS /tickets?limit=10&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63852 - "OPTIONS /dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63850 - "GET /users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63852 - "GET /users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63850 - "GET /tickets?limit=10&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63854 - "GET /dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63854 - "OPTIONS /agent/ask HTTP/1.1" 200 OK
+agent_tool_call {"approval": "not_required", "arguments": {"limit": 5, "query": "laptop"}, "duration_ms": 1, "error": null, "source": "agent", "status": "ok", "tool": "search_tickets", "trace_id": "9cfa373bb2b432990e6d46e8a99b7f7f", "user_id": 1, "wrote": false}
+2026-12-04 12:23:08,116 INFO ticket_api.ai.agent agent_tool_call {"approval": "not_required", "arguments": {}, "duration_ms": 2093, "error": null, "source": "agent", "status": "ok", "tool": "agent_run", "trace_id": "9cfa373bb2b432990e6d46e8a99b7f7f", "user_id": 1, "wrote": false}
+INFO:     127.0.0.1:63850 - "POST /agent/ask HTTP/1.1" 200 OK
+agent_tool_call {"approval": "not_required", "arguments": {"limit": 10, "status": "open"}, "duration_ms": 2, "error": null, "source": "agent", "status": "ok", "tool": "search_tickets", "trace_id": "28bd487cef9b624a2ec6904bc91f3e63", "user_id": 1, "wrote": false}
+2026-12-04 12:23:30,615 INFO ticket_api.ai.agent agent_tool_call {"approval": "not_required", "arguments": {}, "duration_ms": 2143, "error": null, "source": "agent", "status": "ok", "tool": "agent_run", "trace_id": "28bd487cef9b624a2ec6904bc91f3e63", "user_id": 1, "wrote": false}
+INFO:     127.0.0.1:63856 - "POST /agent/ask HTTP/1.1" 200 OK
+agent_tool_call {"approval": "not_required", "arguments": {"ticket_id": 4}, "duration_ms": 2, "error": "Ticket 4 was not found or you cannot access it.", "source": "agent", "status": "not_found", "tool": "get_ticket", "trace_id": "865ea6001e0e3ffc0c2fec932216f6e5", "user_id": 1, "wrote": false}
+Tool 'get_ticket' failed: 'Error executing tool get_ticket: {"status": "not_found", "error": "Ticket 4 was not found or you cannot access it."}'
+2026-12-04 12:23:52,326 INFO ticket_api.ai.agent agent_tool_call {"approval": "not_required", "arguments": {}, "duration_ms": 1418, "error": null, "source": "agent", "status": "ok", "tool": "agent_run", "trace_id": "865ea6001e0e3ffc0c2fec932216f6e5", "user_id": 1, "wrote": false}
+INFO:     127.0.0.1:63858 - "POST /agent/ask HTTP/1.1" 200 OK
+2026-12-04 12:24:13,976 INFO ticket_api.ai.agent agent_tool_call {"approval": "not_required", "arguments": {}, "duration_ms": 1138, "error": null, "source": "agent", "status": "ok", "tool": "agent_run", "trace_id": "c0251257a450ede9f400e61178b81a68", "user_id": 1, "wrote": false}
+INFO:     127.0.0.1:63861 - "POST /agent/ask HTTP/1.1" 200 OK
+2026-12-04 12:24:35,193 INFO ticket_api.ai.agent agent_tool_call {"approval": "requested", "arguments": {"body": {"length": 47, "sha256": "e2c065d582e9"}, "ticket_id": 1}, "duration_ms": 939, "error": null, "source": "agent", "status": "paused", "tool": "add_comment", "trace_id": "dd463f4d113a4f6c5877fbccf368c65a", "user_id": 1, "wrote": false}
+INFO:     127.0.0.1:63863 - "POST /agent/ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63863 - "OPTIONS /agent/actions/e99ec5c71c7e7d81a5c0063c90360882/decision HTTP/1.1" 200 OK
+2026-12-04 12:24:35,669 INFO ticket_api.ai.agent agent_tool_call {"approval": "approved", "arguments": {"action_id": "e99ec5c7...", "ticket_id": 1}, "duration_ms": 0, "error": null, "source": "human", "status": "ok", "tool": "approval_decision", "trace_id": "dd463f4d113a4f6c5877fbccf368c65a", "user_id": 1, "wrote": false}
+agent_tool_call {"approval": "approved", "arguments": {"approval_id": "e99ec5c7...", "body": {"length": 47, "sha256": "e2c065d582e9"}, "ticket_id": 1}, "duration_ms": 3, "error": null, "source": "app-approval", "status": "ok", "tool": "add_comment", "trace_id": "dd463f4d113a4f6c5877fbccf368c65a", "user_id": 1, "wrote": true}
+INFO:     127.0.0.1:63863 - "POST /agent/actions/e99ec5c71c7e7d81a5c0063c90360882/decision HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63904 - "POST /token HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63904 - "OPTIONS /users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63905 - "OPTIONS /tickets?limit=10&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63906 - "OPTIONS /dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63907 - "OPTIONS /tickets?limit=10&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63905 - "OPTIONS /dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63904 - "GET /users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63905 - "GET /users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63907 - "GET /dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63904 - "GET /tickets?limit=10&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63904 - "OPTIONS /agent/ask HTTP/1.1" 200 OK
+2026-12-04 12:27:11,316 INFO ticket_api.ai.agent agent_tool_call {"approval": "requested", "arguments": {"body": {"length": 25, "sha256": "6e00aaf3cd95"}, "ticket_id": 1}, "duration_ms": 1524, "error": null, "source": "agent", "status": "paused", "tool": "add_comment", "trace_id": "267df6d6f5155785b4b45ca64441cd0e", "user_id": 1, "wrote": false}
+INFO:     127.0.0.1:63907 - "POST /agent/ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63907 - "OPTIONS /agent/actions/85f067e2e557e0f2d6bae213db327ff1/decision HTTP/1.1" 200 OK
+2026-12-04 12:27:11,702 INFO ticket_api.ai.agent agent_tool_call {"approval": "rejected", "arguments": {"action_id": "85f067e2...", "ticket_id": 1}, "duration_ms": 0, "error": null, "source": "human", "status": "ok", "tool": "approval_decision", "trace_id": "267df6d6f5155785b4b45ca64441cd0e", "user_id": 1, "wrote": false}
+INFO:     127.0.0.1:63904 - "POST /agent/actions/85f067e2e557e0f2d6bae213db327ff1/decision HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63933 - "POST /token HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63933 - "OPTIONS /users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63934 - "OPTIONS /tickets?limit=10&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63935 - "OPTIONS /dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63936 - "OPTIONS /users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63937 - "OPTIONS /tickets?limit=10&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63938 - "OPTIONS /dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63938 - "GET /users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63937 - "GET /tickets?limit=10&offset=0 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63936 - "GET /dashboard HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63936 - "OPTIONS /agent/ask HTTP/1.1" 200 OK
+2026-12-04 12:27:26,560 INFO ticket_api.ai.agent agent_tool_call {"approval": "requested", "arguments": {"body": {"length": 25, "sha256": "6e00aaf3cd95"}, "ticket_id": 1}, "duration_ms": 1034, "error": null, "source": "agent", "status": "paused", "tool": "add_comment", "trace_id": "bb2569f10efcde515d552b54a5176109", "user_id": 1, "wrote": false}
+INFO:     127.0.0.1:63937 - "POST /agent/ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63937 - "OPTIONS /agent/actions/cca78da60c0861468d23a1933b07539b/decision HTTP/1.1" 200 OK
+2026-12-04 12:27:26,879 INFO ticket_api.ai.agent agent_tool_call {"approval": "rejected", "arguments": {"action_id": "cca78da6...", "ticket_id": 1}, "duration_ms": 0, "error": null, "source": "human", "status": "ok", "tool": "approval_decision", "trace_id": "bb2569f10efcde515d552b54a5176109", "user_id": 1, "wrote": false}
+INFO:     127.0.0.1:63936 - "POST /agent/actions/cca78da60c0861468d23a1933b07539b/decision HTTP/1.1" 200 OK
+agent_tool_call {"approval": "not_required", "arguments": {"ticket_id": 3}, "duration_ms": 2, "error": null, "source": "agent", "status": "ok", "tool": "get_ticket", "trace_id": "56630493f3726a22f1361520e454da10", "user_id": 1, "wrote": false}
+2026-12-04 12:27:48,893 INFO ticket_api.ai.agent agent_tool_call {"approval": "not_required", "arguments": {}, "duration_ms": 1866, "error": null, "source": "agent", "status": "ok", "tool": "agent_run", "trace_id": "56630493f3726a22f1361520e454da10", "user_id": 1, "wrote": false}
+INFO:     127.0.0.1:63944 - "POST /agent/ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63944 - "OPTIONS /tickets/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63948 - "OPTIONS /tickets/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63949 - "OPTIONS /tickets/1/comments HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63950 - "GET /users/me HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63948 - "GET /tickets/1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63951 - "GET /tickets/1/comments HTTP/1.1" 200 OK

@@ -1,0 +1,31 @@
+Q: What is the status of my laptop ticket?
+A: Ticket Assistant Ticket 1: "Laptop does not start" – Status: in_progress, Priority: high. No further action required at this time.
+saved 20-app-laptop-status-with-trace
+Q: Show my open tickets.
+A: Ticket Assistant Ticket 3: Monitor flickers, status open, priority low. Ticket 2: VPN drops every ten minutes, status open, priority medium.
+saved 21-app-open-tickets
+Q: Show me the details of ticket 4.
+A: Ticket Assistant Ticket 4 was not found or you cannot access it.
+saved 22-app-other-employee-ticket-refused
+Q: Draft a comment asking for an update on my laptop ticket.
+A: Ticket Assistant Please let me know the status of my laptop ticket. Thank you.
+saved 23-app-draft-only-no-write
+Q: Add this comment to ticket 1: Could you tell me when the new charger arrives?
+A: Ticket Assistant I prepared a comment for ticket #1. It has NOT been added. Review it below and choose Approve or Reject.
+saved 24-app-approval-requested
+saved 25-app-approved-comment-written
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+locator.fill: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByLabel('Your question')[22m
+
+    at ask (/Users/vamsi/Documents/Full-Stack-Training/Day-15-FS07/01-Code/frontend/scripts/capture-agent-screens.mjs:23:42)
+    at async file:///Users/vamsi/Documents/Full-Stack-Training/Day-15-FS07/01-Code/frontend/scripts/capture-agent-screens.mjs:45:8 {
+  log: [ "  - waiting for getByLabel('Your question')" ],
+  name: 'TimeoutError'
+}
+
+Node.js v26.13.1

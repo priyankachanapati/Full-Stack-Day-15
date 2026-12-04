@@ -6,7 +6,7 @@ const STATUS_TEXT: Record<string, string> = {
   invalid: 'refused: invalid',
   denied: 'refused',
   error: 'failed',
-  paused: 'waiting for your approval',
+  paused: 'paused for approval',
   approval_required: 'approval requested',
 }
 
