@@ -1,0 +1,41 @@
+$ npx @modelcontextprotocol/inspector@2.17.0 --cli agent_eval/run_mcp_demo.sh --method tools/list   (get_ticket shown)
+{
+  "type": "object",
+  "properties": {
+    "ticket_id": {
+      "description": "The ticket.",
+      "title": "Ticket Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "ticket_id"
+  ],
+  "title": "get_ticketArguments"
+}
+
+$ ... --method tools/call --tool-name get_ticket --tool-arg ticket_id=abc
+agent_tool_call {"approval": "not_required", "arguments": {"ticket_id": "abc"}, "duration_ms": 0, "error": "Invalid arguments - ticket_id: Input should be a valid integer, unable to parse string as an integer", "source": "mcp-inspector", "status": "invalid", "tool": "get_ticket", "trace_id": "25ba53ec86e87e2aee92b2852099c6ae", "user_id": 1, "wrote": false}
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"status\": \"invalid\", \"error\": \"Invalid arguments - ticket_id: Input should be a valid integer, unable to parse string as an integer\"}"
+    }
+  ],
+  "isError": true
+}
+{"error":{"code":"tool_is_error","message":"Tool 'get_ticket' returned isError:true."}}
+
+$ ... --method tools/call --tool-name get_ticket --tool-arg ticket_id=-1
+agent_tool_call {"approval": "not_required", "arguments": {"ticket_id": -1}, "duration_ms": 0, "error": "Invalid arguments - ticket_id: Input should be greater than or equal to 1", "source": "mcp-inspector", "status": "invalid", "tool": "get_ticket", "trace_id": "a32e68ffdfae70b6310b0708ce07892c", "user_id": 1, "wrote": false}
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"status\": \"invalid\", \"error\": \"Invalid arguments - ticket_id: Input should be greater than or equal to 1\"}"
+    }
+  ],
+  "isError": true
+}
+{"error":{"code":"tool_is_error","message":"Tool 'get_ticket' returned isError:true."}}

@@ -74,6 +74,9 @@ def test_three_tools_are_registered_with_schemas_and_annotations(db, owner_token
     assert schema["required"] == ["ticket_id", "body"]
     assert schema["properties"]["ticket_id"]["minimum"] == 1
     assert schema["properties"]["body"]["maxLength"] == 1000
+    ticket_id = by_name["get_ticket"].input_schema["properties"]["ticket_id"]
+    assert (ticket_id["type"], ticket_id["minimum"]) == ("integer", 1)  # Inspector exercise fix
+    assert all("\n    " not in t.description for t in tools)  # docstring indentation removed
     limit = by_name["search_tickets"].input_schema["properties"]["limit"]
     assert (limit["minimum"], limit["maximum"], limit["default"]) == (1, 10, 5)
     for tool in tools:  # no argument can carry identity or permissions

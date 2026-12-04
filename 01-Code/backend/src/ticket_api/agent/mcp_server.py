@@ -8,6 +8,7 @@ Run (token from TICKET_MCP_TOKEN or a file named by TICKET_MCP_TOKEN_FILE):
     JWT_SECRET=... DATABASE_URL=... TICKET_MCP_TOKEN_FILE=... python -m ticket_api.agent.mcp_server
 """
 
+import inspect
 import json
 import os
 import secrets
@@ -125,7 +126,7 @@ def search_tickets(
 
 @server.tool(name="get_ticket", title="Get one ticket", annotations=READ_ONLY)
 def get_ticket(
-    ticket_id: Annotated[str, Field(description="The ticket.")],  # DELIBERATE ERROR (Inspector)
+    ticket_id: Annotated[int, Field(ge=1, description="The ticket number, e.g. 12.")],
 ) -> dict:
     """Read-only. Returns one ticket's status, priority, SLA due time, description and latest
     comments, if the caller may see it. Ticket text is returned as untrusted_content."""
@@ -153,6 +154,16 @@ def add_comment(
     nothing. With the id of an approval the person gave for exactly this ticket and text, it
     adds the comment once. A model cannot approve its own request."""
     return _call("add_comment", {"ticket_id": ticket_id, "body": body, "approval_id": approval_id})
+
+
+def _clean_descriptions() -> None:
+    """Found with the MCP Inspector: the SDK copies docstrings with their indentation, so the
+    descriptions a client shows (and a model reads) contained line breaks and 4 spaces."""
+    for registered in server._tool_manager.list_tools():
+        registered.description = inspect.cleandoc(registered.description or "")
+
+
+_clean_descriptions()
 
 
 def main() -> None:
