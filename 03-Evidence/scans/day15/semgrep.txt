@@ -1,0 +1,35 @@
+$ uvx -q semgrep scan --metrics=off --error --config p/python --config p/security-audit --config p/secrets --config p/typescript --config p/react --exclude node_modules --exclude .venv backend/src backend/migrations backend/agent_eval agent-activities/activities frontend/src frontend/scripts
+               
+               
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 113 files tracked by git with 457 Code rules:
+                                                                                                                        
+  Language      Rules   Files          Origin      Rules                                                                
+ ─────────────────────────────        ───────────────────                                                               
+  <multilang>      38     113          Community     457                                                                
+  ts               87      64                                                                                           
+  python          198      39                                                                                           
+  js               81       1                                                                                           
+                                                                                                                        
+                
+                
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 0 (0 blocking)
+ • Rules run: 323
+ • Targets scanned: 113
+ • Parsed lines: ~99.9%
+ • Scan skipped: 
+   ◦ Files matching .semgrepignore patterns: 1
+ • Scan was limited to files tracked by git
+ • For a detailed list of skipped files and lines, run semgrep with the --verbose flag
+Ran 323 rules on 113 files: 0 findings.
+(need more rules? `semgrep login` for additional free Semgrep Registry rules)
+
+If Semgrep missed a finding, please send us feedback to let us know!
+See https://semgrep.dev/docs/reporting-false-negatives/
+[exit 0]

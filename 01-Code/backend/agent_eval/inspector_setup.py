@@ -49,7 +49,7 @@ def main() -> None:
                     name=f"{name} Example",
                     email=f"{name.lower()}@example.com",
                     role=role,
-                    password_hash="!demo-no-login",
+                    password_hash="!demo-no-login",  # nosec B106 - an invalid hash: this user cannot sign in
                 )
                 db.add(user)
                 db.commit()

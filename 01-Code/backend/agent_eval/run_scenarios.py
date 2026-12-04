@@ -67,7 +67,7 @@ def main() -> int:
                 name=f"{name} Example",
                 email=f"{name.lower()}@example.com",
                 role=role,
-                password_hash="!unused",
+                password_hash="!unused",  # nosec B106 - an invalid hash: this user cannot sign in
             )
             db.add(user)
             db.commit()

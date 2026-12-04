@@ -1,3 +1,4 @@
+/* eslint-disable no-console -- a command-line script: its console output is the result */
 // Drives the running app (real API, real Groq) in a browser and saves screenshots of the
 // Ticket Assistant. Not a test: it records what the live system did.
 // Usage: UI=http://localhost:5177 DEMO_PASSWORD=... OUT=dir node scripts/capture-agent-screens.mjs
