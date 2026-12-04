@@ -149,3 +149,45 @@ export type ChatEvent =
   | { type: 'delta'; text: string }
   | { type: 'done'; request_id: string; usage: { input_tokens: number; output_tokens: number } }
   | { type: 'error'; message: string }
+
+// Day 15: Ticket Assistant agent (shapes from the OpenAPI contract)
+export interface AgentToolCall {
+  tool: string
+  source: string
+  status: string
+  approval: string
+  wrote: boolean
+  duration_ms: number
+  error: string | null
+  arguments: Record<string, unknown>
+  created_at: string
+}
+
+export interface AgentPendingAction {
+  id: string
+  ticket_id: number
+  ticket_title: string
+  body: string
+  status: string
+  expires_at: string
+}
+
+export type AgentStatus = 'answered' | 'approval_required' | 'limit_reached' | 'failed'
+
+export interface AgentAskResponse {
+  trace_id: string
+  status: AgentStatus
+  answer: string
+  pending_action: AgentPendingAction | null
+  tool_calls: AgentToolCall[]
+  error_kind: string | null
+}
+
+export interface AgentDecisionResult {
+  action_id: string
+  trace_id: string
+  status: 'approved' | 'rejected' | 'executed' | 'failed'
+  comment_id: number | null
+  message: string
+  tool_calls: AgentToolCall[]
+}

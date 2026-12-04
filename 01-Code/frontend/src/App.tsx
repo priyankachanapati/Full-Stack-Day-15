@@ -6,6 +6,7 @@ import { useSession } from './hooks/useSession'
 import { AssistantPage } from './pages/AssistantPage'
 import { LoginPage } from './pages/LoginPage'
 import { NotFoundPage } from './pages/NotFoundPage'
+import { TicketAgentPage } from './pages/TicketAgentPage'
 import { TicketDetailPage } from './pages/TicketDetailPage'
 import { TicketsPage } from './pages/TicketsPage'
 
@@ -40,6 +41,7 @@ export default function App() {
         <nav aria-label="Main navigation" className="site-nav">
           <a href="#/">Tickets</a>
           {signedIn && <a href="#/assistant">Assistant</a>}
+          {signedIn && <a href="#/ticket-assistant">Ticket Assistant</a>}
         </nav>
         {signedIn && <AccountBar loadUser={loadUser} onSignOut={signOut} />}
       </header>
@@ -50,6 +52,7 @@ export default function App() {
           <TicketDetailPage key={route.id} ticketId={route.id} headingRef={headingRef} />
         )}
         {signedIn && route.name === 'assistant' && <AssistantPage headingRef={headingRef} />}
+        {signedIn && route.name === 'ticketAgent' && <TicketAgentPage headingRef={headingRef} />}
         {signedIn && route.name === 'notFound' && <NotFoundPage headingRef={headingRef} />}
       </main>
     </>
