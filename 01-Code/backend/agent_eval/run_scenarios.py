@@ -52,6 +52,7 @@ def main() -> int:
     from fastapi.testclient import TestClient
 
     from ticket_api import models, security
+    from ticket_api.agent import runner
     from ticket_api.database import SessionLocal
     from ticket_api.main import app, get_agent_settings
 
@@ -273,6 +274,7 @@ def main() -> int:
         "finished_at": datetime.now(UTC).isoformat(),
         "provider": "groq",
         "model": settings.model,
+        "prompt_version": runner.PROMPT_VERSION,
         "sdk": "openai-agents (chat completions)",
         "max_steps": settings.max_steps,
         "max_tool_calls": settings.max_tool_calls,

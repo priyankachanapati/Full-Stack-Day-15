@@ -55,11 +55,11 @@ from ticket_api.agent.tools import AddCommentArgs
 
 set_tracing_disabled(True)
 
-PROMPT_VERSION = "ticket-assistant-v1"
+PROMPT_VERSION = "ticket-assistant-v2"
 PROMPT = (Path(__file__).parent / "prompts" / f"{PROMPT_VERSION}.md").read_text(encoding="utf-8")
 SRC_DIR = Path(ticket_api.__file__).resolve().parents[1]
 WRITE_INTENT = re.compile(
-    r"\b(add|post|submit|send|leave|put|write)\b[^.?!]*\b(comment|note|update|reply)\b"
+    r"\b(add|post|submit|send|leave|put)\b[^.?!]*\b(comment|note|update|reply)\b"
     r"|\b(add|post|submit|send)\s+(it|this|that)\b",
     re.IGNORECASE,
 )

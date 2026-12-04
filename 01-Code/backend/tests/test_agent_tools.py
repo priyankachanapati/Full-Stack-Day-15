@@ -291,3 +291,11 @@ def test_log_has_no_comment_text_tokens_or_personal_data(db, people, ids, caplog
     assert first["body"]["length"] == len(secret_body) and len(first["body"]["sha256"]) == 12
     assert all(c.trace_id == "t" * 32 for c in logged(db))
     assert '"tool": "get_ticket"' in caplog.text
+
+
+def test_empty_filtered_search_tells_the_model_how_to_recover(db, people, ids):
+    out = run(db, people, "search_tickets", {"query": "laptop", "status": "open"})
+    assert out.data["count"] == 0
+    assert "1 ticket(s) match without them" in out.data["hint"]
+    nothing = run(db, people, "search_tickets", {"query": "printer", "status": "open"})
+    assert "hint" not in nothing.data

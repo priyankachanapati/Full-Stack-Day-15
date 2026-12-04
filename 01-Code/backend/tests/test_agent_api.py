@@ -206,6 +206,17 @@ def add_comment_script(ticket_id: int, body: str) -> ScriptedModel:
     return ScriptedModel([tool_call("add_comment", {"ticket_id": ticket_id, "body": body})])
 
 
+@pytest.mark.parametrize(
+    "message", ["Write a comment for ticket 1 saying thanks", "Draft a reply to my laptop ticket"]
+)
+def test_draft_requests_cannot_become_proposals(anonymous, db, people, ids, message):
+    """Even if the model calls add_comment for a draft request, code refuses the proposal."""
+    use(add_comment_script(ids["laptop"], "Thanks"))
+    reply = ask(anonymous, people, message).json()
+    assert reply["pending_action"] is None and reply["error_kind"] == "write_refused"
+    assert db.query(models.AgentAction).count() == 0 and comments(db) == 1
+
+
 def test_drafting_a_comment_writes_and_proposes_nothing(anonymous, db, people, ids):
     use(ScriptedModel([text("Draft: Hello, could you share an update on my laptop?")]))
     reply = ask(anonymous, people, "Draft a comment asking for an update on my laptop").json()

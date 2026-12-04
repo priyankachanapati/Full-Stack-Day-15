@@ -47,8 +47,12 @@ class SearchTicketsArgs(Args):
     query: Annotated[str, StringConstraints(min_length=1, max_length=100)] | None = Field(
         None, description="Words to look for in the ticket title or description, e.g. 'laptop'."
     )
-    status: Status | None = Field(None, description="Only tickets with this status.")
-    category: Category | None = Field(None, description="Only tickets in this category.")
+    status: Status | None = Field(
+        None, description="Only if the person asked for this exact status. Leave out otherwise."
+    )
+    category: Category | None = Field(
+        None, description="Only if the person asked for this category. Leave out otherwise."
+    )
     limit: int = Field(5, ge=1, le=10, description="How many tickets to return (1-10).")
 
 
@@ -147,15 +151,23 @@ def search_tickets(ctx: CallContext, args: SearchTicketsArgs) -> Outcome:
         )
     order = (models.Ticket.updated_at.desc(), models.Ticket.id.desc())
     tickets = ctx.db.scalars(query.order_by(*order).limit(args.limit)).all()
-    return Outcome(
-        "ok",
-        {
-            "count": len(tickets),
-            "scope": "all tickets" if ctx.user.role == "agent" else "your own tickets",
-            "untrusted_content": {"tickets": [_summary(t) for t in tickets]},
-            "note": UNTRUSTED_NOTE,
-        },
-    )
+    data = {
+        "count": len(tickets),
+        "scope": "all tickets" if ctx.user.role == "agent" else "your own tickets",
+        "untrusted_content": {"tickets": [_summary(t) for t in tickets]},
+        "note": UNTRUSTED_NOTE,
+    }
+    if not tickets and (args.status or args.category):
+        # Found in scenario run-2: the model added status "open" to "my laptop ticket" and gave up
+        # on an empty result. Tell it how many tickets the filters removed, so it can retry.
+        unfiltered = search_tickets(ctx, args.model_copy(update={"status": None, "category": None}))
+        if unfiltered.data["count"]:
+            data["hint"] = (
+                f"No ticket matched with the status/category filters, but "
+                f"{unfiltered.data['count']} ticket(s) match without them. Search again without "
+                "filters unless the person asked for that status or category."
+            )
+    return Outcome("ok", data)
 
 
 def get_ticket(ctx: CallContext, args: GetTicketArgs) -> Outcome:

@@ -111,9 +111,13 @@ def search_tickets(
             description="Words to look for in the ticket title or description, e.g. 'laptop'.",
         ),
     ] = None,
-    status: Annotated[Status | None, Field(description="Only tickets with this status.")] = None,
+    status: Annotated[
+        Status | None,
+        Field(description="Only if the person asked for this exact status. Leave out otherwise."),
+    ] = None,
     category: Annotated[
-        Category | None, Field(description="Only tickets in this category.")
+        Category | None,
+        Field(description="Only if the person asked for this category. Leave out otherwise."),
     ] = None,
     limit: Annotated[int, Field(ge=1, le=10, description="How many tickets (1-10).")] = 5,
 ) -> dict:
