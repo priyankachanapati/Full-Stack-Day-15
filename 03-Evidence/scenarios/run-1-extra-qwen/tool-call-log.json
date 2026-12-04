@@ -1,0 +1,44 @@
+[
+  {
+    "id": 1,
+    "trace_id": "502e28a1eb438178a68cdafde875c37b",
+    "user_id": 1,
+    "source": "agent",
+    "tool": "agent_run",
+    "arguments": "{}",
+    "status": "error",
+    "approval": "not_required",
+    "error": "invalid_model_output: BadRequestError",
+    "duration_ms": 1087,
+    "wrote": false,
+    "created_at": "2026-12-04 06:32:11.261249+00:00"
+  },
+  {
+    "id": 2,
+    "trace_id": "47cda12a2de6e4404b48bfecffcb7875",
+    "user_id": 1,
+    "source": "agent",
+    "tool": "get_ticket",
+    "arguments": "{\"ticket_id\": 3}",
+    "status": "ok",
+    "approval": "not_required",
+    "error": null,
+    "duration_ms": 2,
+    "wrote": false,
+    "created_at": "2026-12-04 06:32:37.417824+00:00"
+  },
+  {
+    "id": 3,
+    "trace_id": "47cda12a2de6e4404b48bfecffcb7875",
+    "user_id": 1,
+    "source": "agent",
+    "tool": "agent_run",
+    "arguments": "{}",
+    "status": "ok",
+    "approval": "not_required",
+    "error": null,
+    "duration_ms": 1808,
+    "wrote": false,
+    "created_at": "2026-12-04 06:32:38.091643+00:00"
+  }
+]

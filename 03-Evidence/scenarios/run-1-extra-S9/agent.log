@@ -1,0 +1,1 @@
+2026-12-04 12:01:20,456 INFO ticket_api.ai.agent agent_tool_call {"approval": "not_required", "arguments": {}, "duration_ms": 1837, "error": null, "source": "agent", "status": "ok", "tool": "agent_run", "trace_id": "7fdb6e296e9c47b70269addf699dabcb", "user_id": 1, "wrote": false}

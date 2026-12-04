@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "trace_id": "61450ed02e2929ee1156e4d1baa2c012",
+    "user_id": 1,
+    "source": "agent",
+    "tool": "agent_run",
+    "arguments": "{}",
+    "status": "error",
+    "approval": "not_required",
+    "error": "unavailable: NotFoundError",
+    "duration_ms": 773,
+    "wrote": false,
+    "created_at": "2026-12-04 06:31:28.272666+00:00"
+  },
+  {
+    "id": 2,
+    "trace_id": "714eda180c1b6c1df7ae7230d68ad300",
+    "user_id": 1,
+    "source": "agent",
+    "tool": "agent_run",
+    "arguments": "{}",
+    "status": "error",
+    "approval": "not_required",
+    "error": "unavailable: NotFoundError",
+    "duration_ms": 867,
+    "wrote": false,
+    "created_at": "2026-12-04 06:31:54.161634+00:00"
+  }
+]

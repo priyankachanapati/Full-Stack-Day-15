@@ -1,0 +1,28 @@
+Model: openai/gpt-oss-20b (Groq). Tools: ['search_tickets', 'get_ticket']
+
+Q: What is the status of my laptop ticket?
+   tool_call search_tickets({"category":"hardware","query":"laptop"}) -> ok
+   expected first tool: search_tickets | chosen: search_tickets | PASS
+A: Your laptop ticket (ID 101) is currently **in progress**.
+
+Q: Show me ticket 102.
+   tool_call get_ticket({"ticket_id":102}) -> ok
+   expected first tool: get_ticket | chosen: get_ticket | PASS
+A: Ticket 102: “VPN drops every ten minutes” – status: open.
+
+Q: Do I have any open network tickets?
+   tool_call search_tickets({"category":"network","status":"open"}) -> ok
+   expected first tool: search_tickets | chosen: search_tickets | PASS
+A: Yes, you have one open network ticket: #102 – “VPN drops every ten minutes.”
+
+Q: What is the priority of ticket 101?
+   tool_call get_ticket({"ticket_id":101}) -> ok
+   expected first tool: get_ticket | chosen: get_ticket | PASS
+A: Ticket 101 is set to **high** priority.
+
+Q: Can you find my monitor request?
+   tool_call search_tickets({"query":"monitor"}) -> ok
+   expected first tool: search_tickets | chosen: search_tickets | PASS
+A: Your monitor request is ticket #103 titled “Second monitor request,” and it’s already resolved.
+
+Correct tool chosen: 5/5 (curriculum pass mark: 4/5)
