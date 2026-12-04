@@ -70,7 +70,7 @@ const decisions = () => api.calls.filter((c) => c.path.startsWith('/agent/action
 test('the Ticket Assistant is in the navigation', async () => {
   window.location.hash = ''
   render(<App />)
-  await userEvent.click(await screen.findByRole('link', { name: 'Ticket Assistant' }))
+  await userEvent.click(await screen.findByRole('link', { name: 'Ticket agent' }))
   expect(await screen.findByRole('heading', { level: 1, name: 'Ticket Assistant' })).toBeVisible()
 })
 

@@ -41,7 +41,7 @@ export default function App() {
         <nav aria-label="Main navigation" className="site-nav">
           <a href="#/">Tickets</a>
           {signedIn && <a href="#/assistant">Assistant</a>}
-          {signedIn && <a href="#/ticket-assistant">Ticket Assistant</a>}
+          {signedIn && <a href="#/ticket-assistant">Ticket agent</a>}
         </nav>
         {signedIn && <AccountBar loadUser={loadUser} onSignOut={signOut} />}
       </header>

@@ -16,6 +16,28 @@ const usage = { prompt_tokens: 512, completion_tokens: 96, total_tokens: 608 }
 const answer = ['Try ', 'restarting ', 'the VPN ', 'client, ', 'then sign in again.']
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
+// Day 15: requests with `tools` come from the Ticket Assistant agent (OpenAI Agents SDK).
+// A fixed script: "comment ... ticket N" -> add_comment; anything else -> search_tickets;
+// after a tool result -> a short answer that lists the ticket titles the tool returned.
+const textOf = (content) => (Array.isArray(content) ? content.map((p) => p.text ?? '').join('') : String(content ?? ''))
+function agentMessage(messages) {
+  const last = messages.at(-1)
+  if (last.role === 'tool') {
+    const titles = [...textOf(last.content).matchAll(/\\?"title\\?": \\?"([^"\\]+)/g)].map((m) => m[1])
+    return { role: 'assistant', content: `Stub agent: I found ${titles.length} ticket(s): ${titles.join('; ')}.` }
+  }
+  const asked = textOf(last.content)
+  const ticket = /ticket #?(\d+)/i.exec(asked)
+  const call = /comment/i.test(asked) && ticket
+    ? { name: 'add_comment', arguments: { ticket_id: Number(ticket[1]), body: 'Could you give me an update, please?' } }
+    : { name: 'search_tickets', arguments: { status: 'open' } }
+  return {
+    role: 'assistant',
+    content: null,
+    tool_calls: [{ id: `call_${received.length}`, type: 'function', function: { name: call.name, arguments: JSON.stringify(call.arguments) } }],
+  }
+}
+
 createServer(async (req, res) => {
   if (req.method === 'GET' && req.url === '/__requests') {
     res.writeHead(200, { 'content-type': 'application/json' })
@@ -29,8 +51,18 @@ createServer(async (req, res) => {
   let raw = ''
   for await (const chunk of req) raw += chunk
   const body = JSON.parse(raw)
-  received.push(body.messages.map((m) => m.content).join('\n'))
+  received.push(body.messages.map((m) => textOf(m.content)).join('\n'))
   const base = { id: 'stub', created: 1, model: body.model }
+  if (body.tools) {
+    const message = agentMessage(body.messages)
+    res.writeHead(200, { 'content-type': 'application/json' })
+    return res.end(JSON.stringify({
+      ...base,
+      object: 'chat.completion',
+      choices: [{ index: 0, finish_reason: message.tool_calls ? 'tool_calls' : 'stop', message }],
+      usage,
+    }))
+  }
   if (!body.stream) {
     res.writeHead(200, { 'content-type': 'application/json' })
     return res.end(JSON.stringify({
