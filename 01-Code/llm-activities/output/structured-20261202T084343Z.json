@@ -1,0 +1,133 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "inputs": [
+    {
+      "id": "E1",
+      "from": "nora.vance@example.com",
+      "subject": "Pricing for 40 seats",
+      "body": "Hello, I'm Nora Vance, IT manager at Brightwell Logistics. We are looking at your service desk software for about 40 agents. Could you send pricing and the options for annual billing? Thanks, Nora"
+    },
+    {
+      "id": "E2",
+      "from": "d.okafor@example.org",
+      "subject": "Export keeps failing",
+      "body": "Hi support, since Monday the CSV export in our account fails with error 500. This blocks our weekly report. Daniel Okafor, Okafor & Reid Accountants. Phone 020 7946 0871."
+    },
+    {
+      "id": "E3",
+      "from": "mei@example.net",
+      "subject": "Integration partnership",
+      "body": "Dear team, my name is Mei Tanaka and I lead partnerships at Kumo Analytics. We would like to explore a joint integration between our dashboards and your ticketing API. Are you open to a partnership conversation?"
+    },
+    {
+      "id": "E4",
+      "from": "jonas.berg@example.com",
+      "subject": "Application: junior support engineer",
+      "body": "Hello, please find my CV attached for the junior support engineer role. I currently work at Nordhavn Retail on their help desk. Best regards, Jonas Berg"
+    },
+    {
+      "id": "E5",
+      "from": "a.costa@example.com",
+      "subject": "Quick call next week?",
+      "body": "Hi, Ana Costa here from Lumen Health Clinics. Could we book 30 minutes next Tuesday or Wednesday to go through the onboarding plan? Any afternoon works for me."
+    }
+  ],
+  "outputs": [
+    {
+      "id": "E1",
+      "attempts": [
+        {
+          "attempt": 1,
+          "valid": true,
+          "note": null
+        }
+      ],
+      "input_tokens": 299,
+      "output_tokens": 139,
+      "result": {
+        "name": "Nora Vance",
+        "company": "Brightwell Logistics",
+        "intent": "purchase_inquiry"
+      },
+      "latency_ms": 859
+    },
+    {
+      "id": "E2",
+      "attempts": [
+        {
+          "attempt": 1,
+          "valid": false,
+          "error": "json: Invalid JSON: EOF while parsing an object at line 1 column 75",
+          "note": "SIMULATED invalid output replaced the model's first answer"
+        },
+        {
+          "attempt": 2,
+          "valid": true,
+          "note": null
+        }
+      ],
+      "input_tokens": 664,
+      "output_tokens": 265,
+      "result": {
+        "name": "Daniel Okafor",
+        "company": "Okafor & Reid",
+        "intent": "support_request"
+      },
+      "latency_ms": 1341
+    },
+    {
+      "id": "E3",
+      "attempts": [
+        {
+          "attempt": 1,
+          "valid": true,
+          "note": null
+        }
+      ],
+      "input_tokens": 297,
+      "output_tokens": 177,
+      "result": {
+        "name": "Mei Tanaka",
+        "company": "Kumo Analytics",
+        "intent": "partnership_proposal"
+      },
+      "latency_ms": 353
+    },
+    {
+      "id": "E4",
+      "attempts": [
+        {
+          "attempt": 1,
+          "valid": true,
+          "note": null
+        }
+      ],
+      "input_tokens": 289,
+      "output_tokens": 141,
+      "result": {
+        "name": "Jonas Berg",
+        "company": "Nordhavn Retail",
+        "intent": "job_application"
+      },
+      "latency_ms": 636
+    },
+    {
+      "id": "E5",
+      "attempts": [
+        {
+          "attempt": 1,
+          "valid": true,
+          "note": null
+        }
+      ],
+      "input_tokens": 290,
+      "output_tokens": 148,
+      "result": {
+        "name": "Ana Costa",
+        "company": "Lumen Health Clinics",
+        "intent": "meeting_request"
+      },
+      "latency_ms": 621
+    }
+  ]
+}

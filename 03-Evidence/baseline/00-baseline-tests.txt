@@ -1,0 +1,15 @@
+
+== backend: ruff + pytest with coverage
+All checks passed!
+TOTAL                             982     16    98%
+289 passed in 21.49s
+
+== llm-activities: ruff + pytest
+All checks passed!
+24 passed in 1.01s
+
+== frontend: lint, typecheck, vitest
+oxlint: no warnings
+tsc: no errors
+ Test Files  11 passed (11)
+      Tests  77 passed (77)

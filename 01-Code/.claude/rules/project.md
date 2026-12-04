@@ -1,0 +1,5 @@
+- Specification first: features live in `specs/`; follow `.specify/memory/constitution.md`.
+- Security stays: routes need a signed-in user; ownership is checked in the backend.
+- A business rule lives in one backend module; don't repeat it in routes or the frontend.
+- All times are timezone-aware UTC. Errors use Problem Details. No secrets, no new dependency without a requirement.
+- Never remove or weaken a test. Run the commands in `AGENTS.md` before finishing.
