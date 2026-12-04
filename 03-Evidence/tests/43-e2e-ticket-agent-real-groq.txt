@@ -1,0 +1,8 @@
+
+Running 3 tests using 1 worker
+
+  ✓  1 e2e/ticket-agent.spec.ts:46:1 › the assistant answers from the ticket tools and shows the tool trace (2.3s)
+  ✓  2 e2e/ticket-agent.spec.ts:58:1 › a comment is written only after the person approves it; a rejected one never (3.9s)
+  ✓  3 e2e/ticket-agent.spec.ts:85:1 › another employee cannot approve or see someone else’s proposal (1.1s)
+
+  3 passed (14.4s)

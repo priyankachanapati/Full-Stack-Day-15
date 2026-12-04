@@ -1,0 +1,16 @@
+
+Running 11 tests using 1 worker
+
+  ✓   1 e2e/ai-triage.spec.ts:41:1 › employee creates a ticket; the agent asks the AI, edits the suggestion and the decision is applied (1.1s)
+  ✓   2 e2e/ai-triage.spec.ts:112:1 › accepting without changes and rejecting are recorded as such (669ms)
+  ✓   3 e2e/ai-triage.spec.ts:132:1 › when the provider is down the agent gets a clear message and manual triage still works (722ms)
+  ✓   4 e2e/ai-triage.spec.ts:156:1 › the assistant streams its answer into the page (1.7s)
+  ✓   5 e2e/ai-triage.spec.ts:175:1 › the assistant shows a clear error when the provider is down (371ms)
+  ✓   6 e2e/sla.spec.ts:30:1 › employee: dashboard, overdue label, new ticket with due date, resolving ends overdue (722ms)
+  ✓   7 e2e/sla.spec.ts:72:1 › agent: the dashboard matches the tickets of all users (299ms)
+  ✓   8 e2e/sla.spec.ts:87:3 › another time zone › the due date is shown in the local time of the browser (265ms)
+  ✓   9 e2e/ticket-agent.spec.ts:46:1 › the assistant answers from the ticket tools and shows the tool trace (1.1s)
+  ✓  10 e2e/ticket-agent.spec.ts:58:1 › a comment is written only after the person approves it; a rejected one never (2.9s)
+  ✓  11 e2e/ticket-agent.spec.ts:85:1 › another employee cannot approve or see someone else’s proposal (599ms)
+
+  11 passed (17.8s)

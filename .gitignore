@@ -16,3 +16,6 @@
 **/test-results/
 **/playwright-report/
 **/eval/results/raw/
+**/.mcp-token
+**/inspector-demo/
+**/live-demo/

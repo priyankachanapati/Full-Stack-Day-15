@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session, sessionmaker
 
 from ticket_api import security
 from ticket_api.database import get_session, make_engine
-from ticket_api.main import app, get_provider
+from ticket_api.main import app, get_agent_client, get_provider
 from ticket_api.models import User
 
 ROOT = Path(__file__).parents[1]
@@ -54,6 +54,7 @@ def anonymous(db: Session, provider: FakeProvider) -> Iterator[TestClient]:
 
     app.dependency_overrides[get_session] = override
     app.dependency_overrides[get_provider] = lambda: provider
+    app.dependency_overrides[get_agent_client] = lambda: None  # agent tests set their own model
     with TestClient(app, raise_server_exceptions=False) as test_client:
         yield test_client
     app.dependency_overrides.clear()

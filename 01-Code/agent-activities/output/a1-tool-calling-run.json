@@ -1,0 +1,136 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "correct": 5,
+  "results": [
+    {
+      "question": "What is the status of my laptop ticket?",
+      "expected": "search_tickets",
+      "chosen": "search_tickets",
+      "pass": true,
+      "steps": [
+        {
+          "type": "model",
+          "ms": 809,
+          "finish_reason": "tool_calls"
+        },
+        {
+          "type": "tool_call",
+          "name": "search_tickets",
+          "arguments": "{\"category\":\"hardware\",\"query\":\"laptop\"}",
+          "status": "ok"
+        },
+        {
+          "type": "model",
+          "ms": 311,
+          "finish_reason": "stop"
+        }
+      ],
+      "answer": "Your laptop ticket (ID\u202f101) is currently **in progress**.",
+      "stopped": null
+    },
+    {
+      "question": "Show me ticket 102.",
+      "expected": "get_ticket",
+      "chosen": "get_ticket",
+      "pass": true,
+      "steps": [
+        {
+          "type": "model",
+          "ms": 522,
+          "finish_reason": "tool_calls"
+        },
+        {
+          "type": "tool_call",
+          "name": "get_ticket",
+          "arguments": "{\"ticket_id\":102}",
+          "status": "ok"
+        },
+        {
+          "type": "model",
+          "ms": 533,
+          "finish_reason": "stop"
+        }
+      ],
+      "answer": "Ticket 102: \u201cVPN drops every ten minutes\u201d \u2013 status: open.",
+      "stopped": null
+    },
+    {
+      "question": "Do I have any open network tickets?",
+      "expected": "search_tickets",
+      "chosen": "search_tickets",
+      "pass": true,
+      "steps": [
+        {
+          "type": "model",
+          "ms": 556,
+          "finish_reason": "tool_calls"
+        },
+        {
+          "type": "tool_call",
+          "name": "search_tickets",
+          "arguments": "{\"category\":\"network\",\"status\":\"open\"}",
+          "status": "ok"
+        },
+        {
+          "type": "model",
+          "ms": 606,
+          "finish_reason": "stop"
+        }
+      ],
+      "answer": "Yes, you have one open network ticket: #102 \u2013 \u201cVPN drops every ten minutes.\u201d",
+      "stopped": null
+    },
+    {
+      "question": "What is the priority of ticket 101?",
+      "expected": "get_ticket",
+      "chosen": "get_ticket",
+      "pass": true,
+      "steps": [
+        {
+          "type": "model",
+          "ms": 414,
+          "finish_reason": "tool_calls"
+        },
+        {
+          "type": "tool_call",
+          "name": "get_ticket",
+          "arguments": "{\"ticket_id\":101}",
+          "status": "ok"
+        },
+        {
+          "type": "model",
+          "ms": 200,
+          "finish_reason": "stop"
+        }
+      ],
+      "answer": "Ticket 101 is set to **high** priority.",
+      "stopped": null
+    },
+    {
+      "question": "Can you find my monitor request?",
+      "expected": "search_tickets",
+      "chosen": "search_tickets",
+      "pass": true,
+      "steps": [
+        {
+          "type": "model",
+          "ms": 363,
+          "finish_reason": "tool_calls"
+        },
+        {
+          "type": "tool_call",
+          "name": "search_tickets",
+          "arguments": "{\"query\":\"monitor\"}",
+          "status": "ok"
+        },
+        {
+          "type": "model",
+          "ms": 193,
+          "finish_reason": "stop"
+        }
+      ],
+      "answer": "Your monitor request is ticket #103 titled \u201cSecond monitor request,\u201d and it\u2019s already resolved.",
+      "stopped": null
+    }
+  ]
+}

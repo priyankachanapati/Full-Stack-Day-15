@@ -9,7 +9,7 @@ from argon2 import PasswordHasher
 from argon2.exceptions import InvalidHashError, VerificationError
 from fastapi import Depends
 from fastapi.security import OAuth2PasswordBearer
-from sqlalchemy import select
+from sqlalchemy import Select, false, select
 from sqlalchemy.orm import Session
 
 from ticket_api import errors, models
@@ -91,3 +91,13 @@ def can_access(user: models.User, ticket: models.Ticket) -> bool:
     if user.role == "agent":
         return True
     return user.role == "employee" and ticket.requester_id == user.id
+
+
+def visible_to(query: Select, user: models.User) -> Select:
+    """Limits a ticket query to what the user may see, with the same rule as can_access.
+    Moved here from main.py on Day 15 so the agent tools use the same rule as the REST API."""
+    if user.role == "agent":
+        return query
+    if user.role == "employee":
+        return query.where(models.Ticket.requester_id == user.id)
+    return query.where(false())

@@ -231,3 +231,61 @@ class Problem(BaseModel):
     status: int
     detail: str
     errors: list[FieldError] = Field(default_factory=list)
+
+
+# Day 15: Ticket Assistant agent
+
+
+class AgentAskRequest(Input):
+    message: _text(1, 1000)
+    history: Annotated[list[ChatMessage], Field(max_length=10)] = []
+
+
+class AgentToolCall(Output):
+    """One line of the tool-call log. Arguments are already redacted."""
+
+    tool: str
+    source: str
+    status: str
+    approval: str
+    wrote: bool
+    duration_ms: int
+    error: str | None
+    arguments: dict
+    created_at: datetime
+
+
+class AgentPendingAction(Output):
+    id: str
+    ticket_id: int
+    ticket_title: str
+    body: str
+    status: str
+    expires_at: datetime
+
+
+class AgentAskResponse(BaseModel):
+    trace_id: str
+    status: Literal["answered", "approval_required", "limit_reached", "failed"]
+    answer: str
+    pending_action: AgentPendingAction | None
+    tool_calls: list[AgentToolCall]
+    error_kind: str | None
+
+
+class AgentDecisionRequest(Input):
+    decision: Literal["approve", "reject"]
+    execute: bool = Field(
+        True,
+        description="Approve and write in one step (the assistant page). False only records the "
+        "approval, so another MCP client can make the call with the approval id.",
+    )
+
+
+class AgentDecisionResult(BaseModel):
+    action_id: str
+    trace_id: str
+    status: Literal["approved", "rejected", "executed", "failed"]
+    comment_id: int | None
+    message: str
+    tool_calls: list[AgentToolCall]

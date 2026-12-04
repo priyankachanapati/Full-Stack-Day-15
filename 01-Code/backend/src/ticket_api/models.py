@@ -128,3 +128,56 @@ class TriageLog(Base):
     reply_changed: Mapped[bool | None] = mapped_column(Boolean)
     decided_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"))
     decided_at: Mapped[datetime | None] = mapped_column(UtcDateTime)
+
+
+class AgentAction(Base):
+    """A write the Ticket Assistant proposed. Only the signed-in person can approve it, and an
+    approval is used once, for exactly this ticket and this comment text (Day 15)."""
+
+    __tablename__ = "agent_actions"
+    __table_args__ = (
+        CheckConstraint("tool = 'add_comment'", "ck_agent_action_tool"),
+        CheckConstraint(
+            "status IN ('pending','approved','rejected','executed','expired')",
+            "ck_agent_action_status",
+        ),
+    )
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    trace_id: Mapped[str] = mapped_column(String(32), index=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    ticket_id: Mapped[int] = mapped_column(ForeignKey("tickets.id", ondelete="CASCADE"))
+    tool: Mapped[str] = mapped_column(String(30), default="add_comment")
+    body: Mapped[str] = mapped_column(Text)
+    body_sha256: Mapped[str] = mapped_column(String(64))
+    status: Mapped[str] = mapped_column(String(20), default="pending")
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime, default=utc_now)
+    expires_at: Mapped[datetime] = mapped_column(UtcDateTime)
+    decided_at: Mapped[datetime | None] = mapped_column(UtcDateTime)
+    comment_id: Mapped[int | None] = mapped_column(ForeignKey("comments.id"))
+
+
+class AgentToolCall(Base):
+    """One tool call made through the MCP server or the agent: what was asked, what happened.
+    Arguments are stored redacted: comment text only as length and hash."""
+
+    __tablename__ = "agent_tool_calls"
+    __table_args__ = (
+        CheckConstraint(
+            "status IN ('ok','denied','invalid','not_found','error','approval_required','paused')",
+            "ck_agent_tool_status",
+        ),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    trace_id: Mapped[str] = mapped_column(String(32), index=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    source: Mapped[str] = mapped_column(String(20))
+    tool: Mapped[str] = mapped_column(String(40))
+    arguments: Mapped[str] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(20))
+    approval: Mapped[str] = mapped_column(String(30))
+    error: Mapped[str | None] = mapped_column(String(200))
+    duration_ms: Mapped[int] = mapped_column(Integer, default=0)
+    wrote: Mapped[bool] = mapped_column(Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column(UtcDateTime, default=utc_now)
